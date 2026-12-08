@@ -1,0 +1,85 @@
+name: Generate Complete README
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Write README.md
+        run: |
+          python3 -c '
+          base = "https://" + "img.shields.io/badge/"
+          gh = "https://" + "https://github.com"
+          li = "https://" + "https://linkedin.com"
+
+          content = f"""### Hi, I\x27m Aryo Wibowo 👋
+
+          #### ☁️ About Me
+          I\x27m a DevOps Engineer based in Denpasar. Currently, I\x27m focused on managing servers, automating deployment pipelines, and continuously learning how to build reliable infrastructure—including exploring Infrastructure as Code (IaC) practices along the way.
+
+          ---
+
+          #### 📊 GitHub Stats
+          <img src="./github-metrics.svg" alt="Aryo\x27s GitHub Metrics" width="100%" />
+
+          ---
+
+          #### 🏗️ Selected Infrastructure Projects
+
+          | Project | Description | Stack |
+          | :--- | :--- | :--- |
+          | **[aws-ha-erp-architecture]({gh}aws-ha-erp-architecture)** | High-availability cloud architecture setup for ERP workloads. | AWS, HCL |
+          | **[graduation-attendance-infra]({gh}graduation-attendance-infra)** | Automated infrastructure provisioning for attendance system. | HCL, CI/CD |
+          | **[qurban-infra]({gh}qurban-infra)** | Scalable backend and database infrastructure setup. | HCL |
+
+          ---
+
+          #### 🛠️ Tech Stack & Tools
+
+          **Cloud, Virtualization & CI/CD**
+          ![AWS]({base}AWS-232F3E?style=for-the-badge&logo=amazonwebservices&logoColor=white)
+          ![Docker]({base}Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white)
+          ![Proxmox]({base}Proxmox-E57000?style=for-the-badge&logo=proxmox&logoColor=white)
+          ![GitHub Actions]({base}GitHub_Actions-2088FF?style=for-the-badge&logo=github-actions&logoColor=white)
+          ![Nginx]({base}Nginx-009639?style=for-the-badge&logo=nginx&logoColor=white)
+
+          **Backend & Databases**
+          ![Laravel 13]({base}Laravel_13-FF2D20?style=for-the-badge&logo=laravel&logoColor=white)
+          ![PostgreSQL]({base}PostgreSQL-316192?style=for-the-badge&logo=postgresql&logoColor=white)
+          ![MySQL]({base}MySQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white)
+          ![MongoDB]({base}MongoDB-4EA94B?style=for-the-badge&logo=mongodb&logoColor=white)
+
+          ---
+
+          #### 🌱 Still Learning & Exploring
+          ![Kubernetes]({base}Still_Learning-Kubernetes-326CE5?style=flat-square&logo=kubernetes&logoColor=white)
+          ![Terraform]({base}Still_Learning-Terraform-844FBA?style=flat-square&logo=terraform&logoColor=white)
+
+          ---
+
+          #### 🧊 3D Contribution Matrix
+          <img src="./profile-3d-contrib/profile-night-rainbow.svg" alt="3D Contribution Matrix" width="100%" />
+
+          ---
+
+          #### 📫 Get in Touch
+          [![LinkedIn]({base}LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)]({li})
+          [![Email]({base}Email-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:aryo.wibowo5@gmail.com)
+          """
+          import textwrap
+          with open("README.md", "w", encoding="utf-8") as f:
+              f.write(textwrap.dedent(content))
+          '
+      - name: Commit & Push
+        run: |
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add README.md
+          git commit -m "docs: generate complete README with badges" || exit 0
+          git push
